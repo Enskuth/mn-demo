@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ระบบจัดการเงินห้อง</title>
+
+<style>
+/* ====== RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ====== BACKGROUND ANIMATION ====== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    -45deg,
+    #ffdee9,
+    #b5fffc,
+    #cfd9df,
+    #fef9d7
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ====== MAIN BOX ====== */
+.container {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+.container h1 {
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+/* ====== MENU BUTTONS ====== */
+.menu-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: 18px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  color: #fff;
+  transition: 0.3s;
+}
+
+.menu-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ====== FALLING EMOJI ====== */
+.emoji {
+  position: fixed;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🏠 ระบบเงินห้อง</h1>
+
+ <a href="duty.html">
+  <button class="menu-btn">🧹 ตรวจเวร</button>
+</a>
+  <button class="menu-btn">💰 เช็คเงินห้อง</button>
+  <button class="menu-btn">📋 รายชื่อห้อง</button>
+</div>
+
+<script>
+/* ====== EMOJI RAIN ====== */
+const emojis = ["💰","🧹","🏠","📋","😄","✨","💸"];
+
+function createEmoji() {
+  const emoji = document.createElement("div");
+  emoji.className = "emoji";
+  emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+  emoji.style.left = Math.random() * 100 + "vw";
+  emoji.style.animationDuration = (3 + Math.random() * 4) + "s";
+  emoji.style.fontSize = (20 + Math.random() * 20) + "px";
+
+  document.body.appendChild(emoji);
+
+  setTimeout(() => {
+    emoji.remove();
+  }, 7000);
+}
+
+setInterval(createEmoji, 300);
+</script>
+
+</body>
+</html>

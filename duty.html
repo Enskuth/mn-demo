@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตรวจเวร</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(-45deg,#e0c3fc,#8ec5fc,#fef9d7,#cfd9df);
+  background-size: 400% 400%;
+  animation: bg 12s ease infinite;
+}
+
+@keyframes bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.teacher-icon {
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.teacher-badge {
+  background: #ff7675;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 12px;
+  display: none;
+  font-size: 14px;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #8ec5fc;
+  color: white;
+}
+
+.status {
+  font-weight: bold;
+}
+
+input[type="file"] {
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top-bar">
+    <div id="teacherBadge" class="teacher-badge">โหมดครู</div>
+    <div class="teacher-icon" onclick="toggleTeacher()">👩‍🏫</div>
+  </div>
+
+  <h1 id="dayTitle">ตรวจเวร</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>รายชื่อ</th>
+        <th>สถานะเวร</th>
+        <th>ภาพรายงาน</th>
+      </tr>
+    </thead>
+    <tbody id="dutyTable"></tbody>
+  </table>
+
+</div>
+
+<script>
+/* ====== ตั้งรหัสผ่านครู ====== */
+const TEACHER_PASSWORD = "1234";
+
+/* ====== รายชื่อ 6 คน ====== */
+const names = [
+  "นักเรียน 1",
+  "นักเรียน 2",
+  "นักเรียน 3",
+  "นักเรียน 4",
+  "นักเรียน 5",
+  "นักเรียน 6"
+];
+
+/* ====== แสดงวันตามเวลาจริง ====== */
+const days = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"];
+const today = new Date();
+document.getElementById("dayTitle").innerText =
+  "ตรวจเวรวัน" + days[today.getDay()];
+
+/* ====== สร้างตาราง ====== */
+const table = document.getElementById("dutyTable");
+
+names.forEach(name => {
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td>${name}</td>
+    <td class="status">⏳ รอตรวจ</td>
+    <td><input type="file" disabled></td>
+  `;
+  table.appendChild(row);
+});
+
+/* ====== โหมดครู ====== */
+let teacherMode = false;
+
+function toggleTeacher() {
+
+  if (!teacherMode) {
+    const input = prompt("กรุณาใส่รหัสผ่านโหมดครู");
+
+    if (input !== TEACHER_PASSWORD) {
+      alert("รหัสผ่านไม่ถูกต้อง");
+      return;
+    }
+
+    alert("เข้าสู่โหมดครูเรียบร้อย");
+  }
+
+  teacherMode = !teacherMode;
+
+  document.getElementById("teacherBadge").style.display =
+    teacherMode ? "block" : "none";
+
+  document.querySelectorAll("#dutyTable tr").forEach(row => {
+    const statusCell = row.querySelector(".status");
+    const fileInput = row.querySelector("input");
+
+    if (teacherMode) {
+      statusCell.innerHTML = `
+        <label>
+          <input type="checkbox" onchange="
+            this.checked
+            ? this.parentNode.parentNode.innerHTML='✅ ทำเวรแล้ว'
+            : this.parentNode.parentNode.innerHTML='❌ ยังไม่ทำเวร'
+          ">
+          ตรวจเวร
+        </label>
+      `;
+      fileInput.disabled = false;
+    } else {
+      fileInput.disabled = true;
+    }
+  });
+}
+</script>
+
+</body>
+</html>
